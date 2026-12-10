@@ -1,0 +1,8 @@
+// A shared chapter treatment links every screen to the same travel comic.
+function syncComicChrome(){document.querySelectorAll('nav button').forEach(button=>{const label=navNames[button.dataset.page]||button.textContent;button.innerHTML='<span class="nav-ink-icon" aria-hidden="true">'+esc(label.slice(0,1))+'</span><span class="nav-ink-label">'+esc(label.slice(1).trim())+'</span>';if(button.dataset.page===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')})}
+const renderComicApp=render;
+render=function(){renderComicApp();syncComicChrome();const chapters={map:{title:'地图篇',line:'每一个坐标，都是故事发生的地方。',art:'mountain',note:'带定位的照片，或地图选点，都能留下你的足迹。'},wish:{title:'下一站',line:'还没出发的地方，先写进下一章。',art:'sea',note:'收藏一个目的地，等想出发的那一天。'},explore:{title:'灵感篇',line:'山海之间，总有一种适合自己的走法。',art:'camp',note:'从散步、摄影或徒步开始，记录属于自己的体验。'}};const c=chapters[page];if(c){const banner=document.createElement('section');banner.className='comic-chapter chapter-'+c.art;banner.innerHTML=`<div class="chapter-illustration" aria-hidden="true"></div><div><span>${c.title}</span><h2>${c.line}</h2><p>${c.note}</p></div>`;$('#content').prepend(banner)}};
+const readComicTrip=openTrip;
+openTrip=function(id){readComicTrip(id);const t=state.trips.find(t=>t.id===id);if(!t)return;const note=document.createElement('div');note.className='dialog-narration';note.innerHTML=`<span>这一程的故事</span><strong>${esc(t.place)}</strong><small>${esc(t.date)} · ${t.km} km</small>`;$('#diaryDetail .dialog-head').after(note)};
+const formNarration=document.createElement('p');formNarration.className='form-narration';formNarration.textContent='地点是开场，照片是画格，你写下的感受就是旁白。';$('#tripForm .dialog-head').after(formNarration);
+render();

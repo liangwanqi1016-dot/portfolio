@@ -1,0 +1,29 @@
+/* A bright illustrated atlas, with real geography kept unobstructed. */
+body[data-page=map] .map-card{position:relative;background:#fffdf1!important;border:3px solid #173d54!important;border-radius:16px!important;padding:20px!important;box-shadow:6px 7px 0 #173d54!important;overflow:hidden}
+body[data-page=map] .flight-map-heading{min-height:0!important;margin:0 0 18px!important;padding:7px 100px 17px 4px!important;border-bottom:2px dashed #80a9ac!important;background:none!important;color:#173d54}
+body[data-page=map] .flight-map-heading>span{color:#397e88;font-size:12px;letter-spacing:1px;font-weight:800}
+body[data-page=map] .flight-map-heading>strong{font-family:'Heiti SC','PingFang SC',sans-serif!important;font-size:32px;line-height:1.4;white-space:normal!important;color:#173d54;letter-spacing:0;transform:skew(-2deg);text-shadow:2px 2px #ffda55!important}
+body[data-page=map] .flight-map-heading>small{color:#517981;font-size:14px;line-height:1.7}
+.comic-compass{position:absolute;right:12px;top:0;width:75px;transform:rotate(12deg);text-align:center;color:#173d54;font:bold 12px sans-serif}.comic-compass svg{display:block;width:100%}
+body[data-page=map] .map-top{grid-template-columns:1fr 1fr 1.3fr 1fr;padding:0!important;gap:9px!important;margin-bottom:16px!important}
+body[data-page=map] .map-top .chip{background:#e6f3ef!important;border:2px solid #173d54!important;border-radius:7px!important;box-shadow:2px 2px 0 #173d54!important;color:#173d54!important;font-size:14px!important;font-weight:800;transition:background .15s}
+body[data-page=map] .map-top .chip.active{background:#ffda55!important;transform:rotate(-1deg)}
+body[data-page=map] .map-top .chip:hover{background:#d1eef2!important}
+body[data-page=map] #realMap{height:510px!important;min-height:0;border:2px solid #173d54!important;border-radius:10px;background-color:#b9e5eb!important;background-image:radial-gradient(#426b7d22 .8px,transparent .8px),linear-gradient(#fff6 1px,transparent 1px),linear-gradient(90deg,#fff6 1px,transparent 1px)!important;background-size:7px 7px,65px 65px,65px 65px!important;box-shadow:inset 0 0 35px #64b8c13b!important}
+body[data-page=map] #realMap .leaflet-overlay-pane{filter:none!important}
+body[data-page=map] .flight-comic-frame{display:none!important}
+body[data-page=map] .leaflet-control-zoom{border:2px solid #173d54!important;border-radius:7px;box-shadow:3px 3px #173d54;overflow:hidden}
+body[data-page=map] .leaflet-control-zoom a{background:#fffdf1;color:#173d54;font-weight:900}
+body[data-page=map] .leaflet-tooltip{background:#fffdf1!important;border:2px solid #173d54!important;color:#173d54!important;box-shadow:2px 2px 0 #ffce4c!important;font-size:13px;font-weight:700}
+body[data-page=map] .passport-map-note{display:flex;gap:22px;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none!important;padding:14px 0 0!important;margin:0!important;color:#254f62!important}
+.map-key{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.map-key i{width:12px;height:12px;background:#d8e8cc;border:1.5px solid #42798b;border-radius:3px}.map-key.visited i{background:#ffc94e;border-color:#183c54}.map-key.route i{height:0;width:18px;border:0;border-top:2px solid #183c54;transform:rotate(-15deg)}
+body[data-page=map] .flight-map-legend{background:#e8f3ee!important;color:#315f68!important;border:0!important;border-radius:7px;padding:12px 15px!important;font-size:13px!important;min-height:0!important;margin:14px 0 0!important;box-shadow:none!important;line-height:1.7}
+body[data-page=map] .flight-map-legend:before,body[data-page=map] .flight-map-legend:after{display:none!important}
+body[data-page=map] .flight-direction{color:#193e54!important;text-shadow:1px 1px #fff!important}
+@media(max-width:740px){body[data-page=map] .map-card{padding:12px!important;border-radius:12px!important;box-shadow:4px 5px 0 #173d54!important}body[data-page=map] .flight-map-heading{padding:4px 67px 13px 2px!important;margin-bottom:14px!important}body[data-page=map] .flight-map-heading>strong{font-size:23px!important}body[data-page=map] .flight-map-heading>span{font-size:10px}body[data-page=map] .flight-map-heading>small{font-size:12px}.comic-compass{width:53px;right:0;top:8px}body[data-page=map] .map-top{grid-template-columns:1fr 1fr;gap:8px!important}body[data-page=map] .map-top .chip{font-size:13px!important;padding:9px 4px!important}body[data-page=map] #realMap{height:380px!important}body[data-page=map] .passport-map-note{gap:16px}.map-key{font-size:12px}body[data-page=map] .flight-map-legend{font-size:12px!important;padding:10px!important}}
+
+.atlas-comic-seal{position:absolute;bottom:27px;right:28px;transform:rotate(-9deg);border:2px solid #245466;border-radius:50%;width:74px;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#245466;background:#fffdf1;font:11px/1.4 sans-serif;opacity:.82;pointer-events:none}.atlas-comic-seal b{font-size:13px}.atlas-comic-seal i{font-style:normal}body[data-page=map] .flight-map-legend{padding-right:100px!important;min-height:52px!important;box-sizing:border-box}body[data-page=map] .map-top{width:100%!important;box-sizing:border-box!important}body[data-page=map] .leaflet-interactive:hover{filter:brightness(1.035);stroke:#173d54;stroke-width:2.2px}@media(max-width:740px){.atlas-comic-seal{width:58px;height:58px;right:21px;bottom:23px;font-size:9px}.atlas-comic-seal b{font-size:11px}body[data-page=map] .flight-map-legend{padding-right:72px!important;min-height:56px!important}}
+
+.atlas-comic-seal{z-index:2}
+
+.flight-map-heading strong br{display:none}@media(max-width:740px){.flight-map-heading strong br{display:block}}

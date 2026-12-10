@@ -1,0 +1,30 @@
+Third-party code and data used by 山野之间
+
+TensorFlow.js 4.22.0, MobileNet V1 0.50 / 224 weights and ImageNet class-label mapping
+Sources: https://github.com/tensorflow/tfjs
+https://storage.googleapis.com/tfjs-models/tfjs/mobilenet_v1_0.50_224/model.json
+https://github.com/tensorflow/tfjs-models/blob/master/mobilenet/src/imagenet_classes.ts
+License: Apache 2.0; full text: assets/vision/LICENSE.txt.
+Photo inference runs in the browser. No user photo is uploaded for inference.
+
+Leaflet 1.9.4: https://leafletjs.com/
+License: BSD 2-Clause; assets/vendor/LEAFLET-LICENSE.txt.
+
+exifr 7.1.3: https://github.com/MikeKovarik/exifr
+License: MIT; assets/vendor/EXIFR-LICENSE.txt.
+
+World region outlines: Natural Earth 1:110m admin_0 countries
+Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson
+Natural Earth data is public domain: https://www.naturalearthdata.com/about/terms-of-use/
+
+China province outlines: DataV geographic data service
+Source: https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json
+Boundaries are used only for a personal travel visualization, not navigation.
+
+Map tiles: © OpenStreetMap contributors. https://www.openstreetmap.org/copyright
+Tile attribution remains visible on the map.
+
+Example travel photographs: Unsplash image URLs in app.js; all initial three records are marked as examples.
+Comic ornaments, regional illustrations, companion illustrations and travel-comic scenes: generated for this project using built-in ImageGen. Prompt and generated ornaments are included in the user-facing travel-ink-assets bundle.
+
+ComicTitle: ZCOOL QingKe HuangYou, Google Fonts. SIL Open Font License 1.1. Full license: assets/fonts/OFL.txt. UI glyph subset obtained from Google Fonts. User-entered glyphs outside the subset use the system font.

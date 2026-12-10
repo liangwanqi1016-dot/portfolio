@@ -1,0 +1,71 @@
+/* The journal gets its own comic panels; maps, guides and photo prints stay intact. */
+.journey-series{--series-ink:#152c46;--series-blue:#1764d7;margin:34px 4px 0 0;color:var(--series-ink)}
+.journey-series-cover{display:flex;position:relative;isolation:isolate;justify-content:space-between;min-height:228px;background:#fff;border:2px solid var(--series-ink);box-shadow:5px 5px 0 var(--series-ink);overflow:hidden}
+.journey-series-copy{padding:25px 29px;position:relative;z-index:2}
+.journey-kicker{display:inline-block;background:#ffe04c;border:1.5px solid var(--series-ink);padding:4px 9px;transform:rotate(-2deg);font-size:13px;font-weight:700}
+.journey-series h2{font-family:ComicTitle,'PingFang SC',sans-serif;font-size:46px;letter-spacing:1px;line-height:1.2;color:var(--series-ink);margin:12px 0 8px;text-shadow:2px 2px 0 #8bd7fa}
+.journey-series h2>span{color:#f47536;padding-left:4px}
+.journey-series-copy>p{font-size:16px;color:#49617c;margin:8px 0 18px}
+.journey-write{font-size:16px;font-weight:750;padding:8px 16px;color:white;background:var(--series-blue);border:1.5px solid var(--series-ink);box-shadow:3px 3px 0 var(--series-ink);border-radius:0;cursor:pointer}
+.journey-cast-panel{position:relative;align-self:stretch;width:235px;flex-shrink:0;border-left:2px solid var(--series-ink);background-color:#a8dcfa;background-image:radial-gradient(#1764d72b 1px,transparent 1px);background-size:6px 6px;transform:skew(-9deg);margin-right:-24px;overflow:hidden}
+.journey-cast-panel:before,.journey-cast-panel:after{content:'';position:absolute;height:2px;right:0;top:38%;width:80px;background:var(--series-ink);transform:rotate(-15deg);box-shadow:0 14px 0 var(--series-ink),0 -13px 0 var(--series-ink);opacity:.3}
+.journey-cast-panel:after{right:auto;left:-25px;top:70%;transform:rotate(10deg)}
+.journey-cast-panel>.character-art.journey-cast{position:absolute;width:110px;bottom:-42px;left:66px;transform:skew(9deg);filter:drop-shadow(2px 2px 0 #fff)}
+.journey-cast-panel>span:not(.character-art){display:block;position:absolute;z-index:2;left:21px;top:17px;font-family:ComicTitle,sans-serif;font-size:23px;border:1.5px solid var(--series-ink);padding:5px 13px;background:white;transform:skew(9deg) rotate(3deg);box-shadow:3px 3px 0 #ffe04c}
+.journey-cast-panel>i{position:absolute;bottom:27px;left:14px;font-family:ComicTitle,sans-serif;font-size:25px;font-style:normal;transform:skew(9deg) rotate(-14deg);color:#fff;-webkit-text-stroke:.5px var(--series-ink);text-shadow:2px 2px 0 var(--series-ink)}
+.journey-toolbar{margin:26px 0 0;gap:15px;flex-wrap:wrap}
+.journey-filters{display:flex;gap:8px;flex-wrap:wrap}
+.journey-filters button{font-size:14px;color:#4a6280;background:#fff;border:1.5px solid #94aec5;padding:8px 13px;cursor:pointer;border-radius:2px}
+.journey-filters button[aria-pressed=true]{color:var(--series-ink);background:#ffe04c;border-color:var(--series-ink);box-shadow:2px 2px 0 var(--series-ink);font-weight:750;transform:rotate(-2deg)}
+.journey-search{border:1.5px solid var(--series-ink);border-radius:2px;min-width:250px;max-width:100%;background:#fff;box-shadow:3px 3px 0 #bdd7ea}
+.journey-search input{font-size:14px!important;color:#294e73;padding:10px 0!important;min-width:0;width:100%;box-shadow:none}
+.journey-search>span{color:#1764d7}
+.journey-result{font-size:13px;color:#5e7890;margin:17px 0 15px}
+.journey-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.journey-cards .journey-entry,.journey-cards .journey-entry:nth-child(n){display:block;padding:0;border:2px solid var(--series-ink);border-radius:0;transform:none;background:white;box-shadow:4px 4px 0 #6eaee8;overflow:hidden;min-width:0;--panel-accent:#b3e2fd}
+.journey-cards .journey-entry:nth-child(3n+2){box-shadow:4px 4px 0 #f6a15e;--panel-accent:#ffd396}
+.journey-cards .journey-entry:nth-child(3n){box-shadow:4px 4px 0 #63bcb5;--panel-accent:#a8ded3}
+.journey-entry:before{display:none!important}
+.journey-panel-head{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:2px solid var(--series-ink);padding:7px 11px;background:var(--panel-accent)}
+.journey-panel-head>span{font-family:ComicTitle,sans-serif;font-size:21px;line-height:1.3;color:var(--series-ink)}
+.journey-panel-head>small{font-size:12px;color:#354d67;border:1px solid #55728b;background:#ffffffa8;padding:2px 6px;white-space:nowrap}
+.journey-photo{display:block;position:relative;isolation:isolate;width:100%;height:207px;border:0;border-bottom:2px solid var(--series-ink);padding:0;border-radius:0;background:#edf6fd;cursor:pointer;overflow:hidden;text-align:left}
+.journey-photo>img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s}
+.journey-photo:hover>img{transform:scale(1.035)}
+.journey-theme{position:absolute;left:0;bottom:14px;max-width:calc(100% - 65px);font-family:ComicTitle,sans-serif;font-size:22px;line-height:1.35;background:#fffdf3;border:1.5px solid var(--series-ink);border-left:0;padding:6px 10px;color:var(--series-ink);box-shadow:3px 3px 0 var(--panel-accent);transform:rotate(-2deg);z-index:2}
+.journey-ink{display:block;position:absolute;right:-9px;bottom:-16px;width:94px;height:94px;background-image:url('assets/travel-ink-atlas.png');background-repeat:no-repeat;background-size:400% 300%;background-position:0 0;filter:drop-shadow(-2px -1px 0 #fff);pointer-events:none;z-index:3}
+.journey-ink-sea{background-position:100% 0}.journey-ink-camera{background-position:100% 100%}
+.journey-no-photo{display:grid;place-items:center;height:100%;padding:35px;font-size:16px;line-height:1.8;color:#56738e;background:repeating-linear-gradient(135deg,#edf6fd 0 14px,#e1effa 14px 15px)}
+.journey-body{padding:15px 14px 14px}
+.journey-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:#526e8a;font-size:12px;line-height:1.7}
+.journey-meta>span{color:#35728d}
+.journey-entry h3{margin:9px 0 13px}
+.journey-entry .entry-title{font-family:ComicTitle,'PingFang SC',sans-serif!important;color:#164e91;font-size:25px;line-height:1.3;overflow-wrap:anywhere}
+.journey-narration{position:relative;border:1.5px solid #a0b7ca;background:#f7fbff;padding:10px 11px;margin-bottom:15px}
+.journey-narration:before{content:'';position:absolute;top:-6px;left:15px;width:9px;height:9px;border-left:1.5px solid #a0b7ca;border-top:1.5px solid #a0b7ca;background:#f7fbff;transform:rotate(45deg)}
+.journey-narration>span{font-size:12px;color:#4b6a8c;font-weight:650}
+.journey-entry .journey-narration p{font-size:16px;line-height:1.8;color:#344d66;min-height:58px;margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.journey-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed #a4bacd;padding-top:12px}
+.journey-footer>span{font-size:12px;color:#536f8a}
+.journey-footer>button{color:var(--series-ink);background:var(--panel-accent);border:1.5px solid var(--series-ink);box-shadow:2px 2px 0 var(--series-ink);font-size:14px;font-weight:750;padding:6px 10px;cursor:pointer}
+.journey-next{display:flex;align-items:center;justify-content:center;gap:13px;margin:29px 0 7px;font-family:ComicTitle,sans-serif;font-size:26px;color:#37638c}
+.journey-next>span{font-family:'PingFang SC',sans-serif;font-size:13px;color:#668199}
+.journey-empty{grid-column:1/-1;border:2px dashed #7194b4;background:#fff;padding:36px 25px;text-align:center}
+.journey-empty>b{font-family:ComicTitle,sans-serif;font-size:28px;color:#245a8f}.journey-empty p{font-size:16px;color:#5c7893;line-height:1.8}
+.journey-empty>div{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.journey-empty button{border:1.5px solid var(--series-ink);padding:9px 13px;background:#ffe04c;font-size:14px;color:var(--series-ink);cursor:pointer}.journey-empty button+button{background:white}
+.journey-series button:focus-visible,.journey-series input:focus-visible{outline:3px solid #ef8437;outline-offset:4px}
+@media(max-width:1180px){.journey-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-series h2{font-size:40px}.journey-cast-panel{width:195px}.journey-cast-panel>.character-art.journey-cast{left:50px}}
+@media(max-width:740px){.journey-series{margin-top:30px}.journey-series-cover{min-height:215px;box-shadow:3px 3px 0 var(--series-ink)}.journey-series-copy{padding:21px 14px;max-width:calc(100% - 89px)}.journey-kicker{font-size:11px;padding:4px 6px;white-space:nowrap}.journey-series h2{font-size:34px;letter-spacing:0;white-space:nowrap;margin:14px 0 9px}.journey-series-copy>p{font-size:13px;max-width:160px;line-height:1.7;margin:8px 0 17px}.journey-write{font-size:14px;padding:8px 12px}.journey-cast-panel{width:110px;margin-right:-18px}.journey-cast-panel>.character-art.journey-cast{width:91px;left:7px;bottom:-15px}.journey-cast-panel>span:not(.character-art){font-size:13px;padding:4px 5px;left:0;top:16px;white-space:nowrap}.journey-cast-panel>i{font-size:21px;left:0;bottom:10px}.journey-toolbar{display:flex;gap:15px;margin-top:23px}.journey-filters{gap:9px}.journey-filters button{font-size:14px;padding:7px 12px}.journey-search{width:100%;margin:0;min-width:0;border-radius:0}.journey-search input{font-size:16px!important}.journey-result{margin:14px 0 16px;font-size:12px}.journey-cards{grid-template-columns:1fr;gap:23px}.journey-photo{height:222px}.journey-theme{font-size:24px;padding:7px 12px;bottom:16px}.journey-ink{width:108px;height:108px;right:-10px;bottom:-18px}.journey-panel-head{padding:7px 12px}.journey-panel-head>span{font-size:23px}.journey-body{padding:16px}.journey-entry .entry-title{font-size:27px}.journey-meta{font-size:12px}.journey-entry .journey-narration p{min-height:0;font-size:16px}.journey-footer>button{font-size:14px;padding:7px 12px}.journey-next{display:block;text-align:center;font-size:27px;margin-top:26px}.journey-next>span{display:block;font-size:12px;margin-top:6px}.journey-empty{padding:29px 16px}.journey-empty>b{font-size:25px}.journey-empty p{font-size:14px}}
+@media(max-width:360px){.journey-series h2{font-size:30px}.journey-kicker{font-size:10px}.journey-cast-panel{width:96px}.journey-series-copy{padding-left:11px}.journey-series-copy>p{max-width:150px}.journey-photo{height:205px}}
+@media(prefers-reduced-motion:reduce){.journey-photo>img{transition:none}.journey-photo:hover>img{transform:none}}
+
+/* Unified readable Chinese typography and restrained comic framing. */
+body,button,input,textarea,select{font-family:"PingFang SC","Microsoft YaHei",sans-serif!important}
+h1,h2,h3,.entry-title,.journey-series h2,.journey-panel-head>span,.journey-theme,.nav-ink-label,.quest-cover-title,.quest-shortcuts strong,.comic-collection-card>strong,.comic-collection-heading h2{font-family:"PingFang SC","Microsoft YaHei",sans-serif!important;font-weight:800!important}
+.journey-series h2{font-size:34px;white-space:normal;letter-spacing:0;text-shadow:none}.journey-series h2>span,.journey-theme,.journey-cast-panel,.journey-next{display:none}.journey-series-copy{max-width:100%;padding:24px}.journey-series-cover{min-height:0;background:linear-gradient(115deg,#fff 65%,#e3f4ff)}.journey-narration>span{font-family:inherit}.journey-photo{height:210px}.journey-entry .entry-title{font-size:22px}.journey-kicker{font-size:13px}.journey-series-copy>p{max-width:none;font-size:15px}.journey-write{font-family:inherit!important}.journey-panel-head>span{font-size:17px}.journey-series-copy>p{margin-bottom:16px}
+@media(max-width:740px){.journey-series h2{font-size:27px}.journey-series-copy{padding:20px}.journey-entry .entry-title{font-size:22px}.journey-photo{height:222px}}
+#intro h1,body[data-page] #intro h1,.brand span:not(.brand-icon),.primary,#intro .primary,.local-studio .primary,#modal .primary,#diaryDetail .primary,.entry-title,.style-choice strong,.province-card-art strong,.passport-cover h2,.four-preview-label>span{font-family:"PingFang SC","Microsoft YaHei",sans-serif!important}
+/* One shared manga display face, with readable diary copy. */
+#intro h1,body[data-page] #intro h1,.brand span:not(.brand-icon),.quest-cover-title,.quest-shortcuts strong,.diary-toolbar h2,.journey-series h2,.entry-title,.journey-entry .entry-title,.comic-collection-heading h2,.comic-collection-card>strong,.passport-cover h2,.province-lead h2,.province-card-art strong,.section-title h2,.style-board-heading h2,.style-choice strong,.four-preview-label>span,.dialog-head h2,.nav-ink-label,.primary,#intro .primary,.local-studio .primary,#modal .primary,#diaryDetail .primary,.journey-write,.journey-footer>button,.journey-panel-head>span{font-family:ComicTitle,"PingFang SC",sans-serif!important;font-weight:900!important;letter-spacing:.7px}
+.journey-series h2{font-size:42px;text-shadow:2px 2px 0 #ffe04c;transform:skew(-3deg);line-height:1.25}.journey-entry .entry-title{font-size:27px}.journey-panel-head>span{font-size:22px}.journey-write{font-size:19px}.journey-footer>button{font-size:18px}.comic-collection-heading h2{font-size:35px}
+@media(max-width:740px){.journey-series h2{font-size:34px}.journey-entry .entry-title{font-size:26px}.journey-write{font-size:18px}.journey-panel-head>span{font-size:21px}.journey-footer>button{font-size:17px}}

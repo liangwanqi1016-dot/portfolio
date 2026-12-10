@@ -1,0 +1,36 @@
+// UI framework only until a real SMS authentication adapter is connected.
+let phoneAccountUser=null,phoneCountdown=null;
+function accountPhone(value,code){const clean=value.trim().replace(/[\s()-]/g,'');const phone=clean.startsWith('+')?clean:'+'+code+clean;if(!/^\+[1-9]\d{7,14}$/.test(phone))throw Error('请检查手机号和国家区号');return phone}
+function maskAccountPhone(phone){return phone?phone.replace(/(\d{3})\d+(\d{4})$/,'$1 ···· $2'):'已登录'}
+function refreshPhoneAccount(){
+ if(page!=='profile')return;
+ document.querySelector('.phone-account-card')?.remove();
+ const card=document.createElement('section');card.className='phone-account-card';
+ card.innerHTML=phoneAccountUser?'<div><span class="account-kicker">我的账号</span><strong>'+esc(maskAccountPhone(phoneAccountUser.phone))+'</strong><small>账号已登录</small></div><button type="button" onclick="openPhoneAccount()">账号设置</button>':'<div><span class="account-kicker">让下一次出发，从这里开始</span><strong>登录 / 注册</strong><small>用手机号，开启你的山海故事</small></div><button type="button" onclick="openPhoneAccount()">手机号登录</button>';
+ document.querySelector('.personal-hero')?.after(card);
+}
+async function installPhoneAuthAdapter(adapter){
+ if(!adapter?.sendCode||!adapter?.verifyCode||!adapter?.getSession||!adapter?.signOut)throw Error('认证接口不完整');
+ window.phoneAuthAdapter=adapter;
+ try{const session=await adapter.getSession();phoneAccountUser=session?.user||null}catch{phoneAccountUser=null}
+ refreshPhoneAccount();
+}
+function openPhoneAccount(mode='login'){
+ clearInterval(phoneCountdown);let dialog=document.querySelector('#phoneAccountDialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='phoneAccountDialog';document.body.append(dialog)}
+ if(phoneAccountUser){dialog.classList.remove('account-designed');dialog.innerHTML='<div class="dialog-head"><h2>账号设置</h2><button type="button" aria-label="关闭账号设置" onclick="document.querySelector(\'#phoneAccountDialog\').close()">✕</button></div><p class="account-signed-phone">'+esc(maskAccountPhone(phoneAccountUser.phone))+'</p><button class="primary" id="phoneSignOut">退出登录</button><p class="account-status" role="status"></p>';dialog.querySelector('#phoneSignOut').onclick=async()=>{const button=dialog.querySelector('#phoneSignOut');button.disabled=true;try{await window.phoneAuthAdapter.signOut();phoneAccountUser=null;dialog.close();refreshPhoneAccount()}catch{dialog.querySelector('.account-status').textContent='退出未完成，请稍后重试'}finally{button.disabled=false}};if(!dialog.open)dialog.showModal();return}
+ const connected=!!window.phoneAuthAdapter;
+ const registering=mode==='register';
+ dialog.setAttribute('aria-label',registering?'注册25号底片账号':'登录25号底片');
+ dialog.classList.add('account-designed');
+ dialog.innerHTML=`<button type="button" class="account-close" aria-label="关闭登录注册" onclick="document.querySelector('#phoneAccountDialog').close()">✕</button><div class="account-layout"><section class="account-art" aria-label="25号底片旅行吉祥物"><span class="account-film-tag">25号底片 / 旅程通行证</span><h2>${registering?'第一站，<br>从你开始！':'故事未完，<br>继续出发！'}</h2><span class="account-speech">${registering?'主角已就位！':'好久不见，旅行家！'}</span><img src="assets/brand-mountain-spirit.png" alt="戴橙色登山帽、拿着照片的旅行猫"><p>一个人，也能出发，记录生活。</p><span class="account-film-holes" aria-hidden="true"></span></section><section class="account-fields"><div class="account-tabs" role="group" aria-label="切换登录注册"><button type="button" aria-pressed="${!registering}" onclick="openPhoneAccount('login')">登录</button><button type="button" aria-pressed="${registering}" onclick="openPhoneAccount('register')">注册</button></div><span class="account-kicker">${registering?'开启属于你的旅行故事':'欢迎回到你的旅行存档'}</span><h2>${registering?'领取你的出发证':'继续我的旅程'}</h2><p class="account-intro">${registering?'把山海与日常，收进自己的25号底片。':'用手机号，找回旅途中的每一份心动。'}</p><form id="phoneAccountForm">${registering?'<label for="accountNickname">旅行昵称 <small>选填</small></label><input id="accountNickname" maxlength="16" autocomplete="nickname" placeholder="这次故事的主角叫…">':''}<label for="accountPhone">手机号</label><div class="account-phone-row"><select id="accountCountry" aria-label="国家或地区区号"><option value="86">+86 中国大陆</option><option value="852">+852 中国香港</option><option value="853">+853 中国澳门</option><option value="886">+886 中国台湾</option><option value="82">+82 韩国</option><option value="1">+1 美国/加拿大</option></select><input id="accountPhone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="输入手机号" required></div><label for="accountCode">短信验证码</label><div class="account-code-row"><input id="accountCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6位验证码" required><button type="button" id="accountSend" ${connected?'':'disabled'}>获取验证码</button></div><p class="account-status" role="status" aria-live="polite">${connected?'首次验证的手机号将自动注册。':'界面预览中 · 短信服务尚未接入'}</p><button type="submit" class="primary" id="accountVerify" disabled>${registering?'注册，开启第一站':'登录，继续出发'}</button><p class="account-footnote">${connected?'验证码用于验证你的手机号。':'暂不发送短信或创建账号，本机记录可继续使用。'}</p></form><p class="account-switch">${registering?'已经领过出发证？':'第一次来？'}<button type="button" onclick="openPhoneAccount('${registering?'login':'register'}')">${registering?'返回登录':'去注册'}</button></p></section></div>`;
+
+ const form=dialog.querySelector('form'),phone=form.querySelector('#accountPhone'),code=form.querySelector('#accountCode'),country=form.querySelector('#accountCountry'),send=form.querySelector('#accountSend'),verify=form.querySelector('#accountVerify'),status=form.querySelector('.account-status');let sentTo=null;
+ const update=()=>{verify.disabled=!sentTo||!/^\d{6}$/.test(code.value)||!connected};code.oninput=()=>{code.value=code.value.replace(/\D/g,'');update()};
+ const changed=()=>{sentTo=null;update();if(connected)status.textContent='手机号变化后，请重新获取验证码'};phone.oninput=changed;country.onchange=changed;
+ send.onclick=async()=>{let number;try{number=accountPhone(phone.value,country.value)}catch(error){status.textContent=error.message;phone.focus();return}send.disabled=true;phone.disabled=country.disabled=true;try{await window.phoneAuthAdapter.sendCode(number,country.value);sentTo=number;status.textContent='验证码发送请求已受理，请查收短信';let remaining=60;send.textContent=remaining+'秒后重发';phoneCountdown=setInterval(()=>{remaining--;send.textContent=remaining>0?remaining+'秒后重发':'重新获取';if(remaining<=0){clearInterval(phoneCountdown);send.disabled=false}},1000);update()}catch{status.textContent='验证码暂未发送成功，请稍后再试';send.disabled=false}finally{phone.disabled=country.disabled=false}};
+ form.onsubmit=async event=>{event.preventDefault();if(!connected||!sentTo||verify.disabled)return;verify.disabled=true;try{const data=await window.phoneAuthAdapter.verifyCode(code.value,{nickname:form.querySelector('#accountNickname')?.value.trim()||null});if(!data?.user?.id)throw Error('未取得账号身份');phoneAccountUser=data.user;dialog.close();refreshPhoneAccount()}catch{status.textContent='验证码验证未完成，请检查后重试';update()}};
+ dialog.addEventListener('close',()=>clearInterval(phoneCountdown),{once:true});if(!dialog.open)dialog.showModal();
+}
+const renderBeforePhoneFramework=render;
+render=function(){renderBeforePhoneFramework();refreshPhoneAccount()};
+refreshPhoneAccount();

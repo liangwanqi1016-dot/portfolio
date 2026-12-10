@@ -1,0 +1,4 @@
+function refreshAppMasthead(){const header=document.querySelector('main>header');if(!header)return;header.classList.add('app-masthead');header.innerHTML='<span class="masthead-brand"><img class="masthead-selected-logo" src="assets/brand-mountain-spirit.png" alt=""><span class="masthead-title"><strong>25号底片</strong><small>一个人，也能出发，记录生活。</small></span></span><span class="masthead-local" title="记录仅保存在当前浏览器，不会跨设备同步"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-3-5 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>本机保存</span>';const brand=document.querySelector('aside .brand');if(brand)brand.innerHTML='<img class="sidebar-selected-logo" src="assets/brand-mountain-spirit.png" alt=""><span class="brand-wordmark">25号底片<small>山海 · 生活 · 四格</small></span>';document.title='25号底片 · 记录你的山海与日常'}
+const renderBeforeMasthead=render;
+render=function(){renderBeforeMasthead();refreshAppMasthead()};
+refreshAppMasthead();
