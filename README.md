@@ -13,3 +13,7 @@
 原站：https://bucheon-discovery-culture.solarvale257.chatgpt.site/
 
 其他旧仓库不在本次迁移范围内。第三方资源的来源与许可见各项目说明。
+
+## 岛屿咖啡馆
+
+[项目介绍与三端交互图](projects/island-cafe/) · [在线体验](https://liangwanqi1016-dot.github.io/portfolio/projects/island-cafe/) · [源文件](https://liangwanqi1016-dot.github.io/portfolio/projects/island-cafe/source.zip)
